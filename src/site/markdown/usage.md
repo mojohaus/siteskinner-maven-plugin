@@ -1,8 +1,3 @@
-title: Usage
-author:
-- Robert Scholte
-date: 2012-08-31
-
 <!--
 Licensed to the Apache Software Foundation (ASF) under one
 or more contributor license agreements.  See the NOTICE file
