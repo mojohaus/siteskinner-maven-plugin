@@ -54,7 +54,7 @@
     <mavenVersion>3.9.16</mavenVersion>
     <minimalMavenBuildVersion>3.9.0</minimalMavenBuildVersion>
     <resolverVersion>1.9.27</resolverVersion>
-    <doxiaSitetoolsVersion>2.1.0</doxiaSitetoolsVersion>
+    <doxiaSitetoolsVersion>2.2.0</doxiaSitetoolsVersion>
     <scmVersion>2.2.1</scmVersion>
   </properties>
 
