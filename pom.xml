@@ -9,7 +9,7 @@
   </parent>
 
   <artifactId>siteskinner-maven-plugin</artifactId>
-  <version>1.1.0</version>
+  <version>1.1.1-SNAPSHOT</version>
   <packaging>maven-plugin</packaging>
 
   <name>SiteSkinner Maven Plugin</name>
@@ -42,7 +42,7 @@
   <scm>
     <connection>scm:git:https://github.com/mojohaus/siteskinner-maven-plugin.git</connection>
     <developerConnection>scm:git:ssh://git@github.com/mojohaus/siteskinner-maven-plugin.git</developerConnection>
-    <tag>1.1.0</tag>
+    <tag>master</tag>
     <url>https://github.com/mojohaus/siteskinner-maven-plugin/tree/${project.scm.tag}</url>
   </scm>
   <issueManagement>
