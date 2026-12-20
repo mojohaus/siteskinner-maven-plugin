@@ -432,7 +432,8 @@ public class SkinMojo extends AbstractMojo {
         }
     }
 
-    private InvocationRequest buildInvokerRequest(MavenProject releasedProject, String outputTimestamp)
+    // package-private for SkinMojoTest
+    InvocationRequest buildInvokerRequest(MavenProject releasedProject, String outputTimestamp)
             throws MojoFailureException {
         InvocationRequest request = new DefaultInvocationRequest();
         Properties userProperties = new Properties();

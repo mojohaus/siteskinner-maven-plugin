@@ -21,10 +21,12 @@ package org.codehaus.mojo.siteskinner;
 
 import java.io.File;
 import java.io.StringReader;
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 
@@ -46,6 +48,7 @@ import org.apache.maven.model.Plugin;
 import org.apache.maven.model.PluginManagement;
 import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.project.MavenProject;
+import org.apache.maven.shared.invoker.InvocationRequest;
 import org.codehaus.plexus.util.xml.Xpp3Dom;
 import org.codehaus.plexus.util.xml.Xpp3DomBuilder;
 import org.junit.jupiter.api.Nested;
@@ -323,6 +326,42 @@ class SkinMojoTest {
         @Test
         void nothingWithoutADate() {
             assertNull(SkinMojo.outputTimestamp(null, true, null));
+        }
+    }
+
+    @Nested
+    class Arguments {
+
+        @Test
+        void splitsAtLineBreaksAndTabs() throws Exception {
+            InvocationRequest request = request("-Pone,two\n  -Dfoo=bar\r\n\t-X");
+
+            assertEquals(Arrays.asList("one", "two"), request.getProfiles());
+            assertEquals("bar", request.getProperties().getProperty("foo"));
+            assertTrue(request.isDebug());
+        }
+
+        @Test
+        void keepsQuotedLineBreaks() throws Exception {
+            InvocationRequest request = request("\"-Dfoo=a\nb\"");
+
+            assertEquals("a\nb", request.getProperties().getProperty("foo"));
+        }
+
+        @Test
+        void rejectsAnUnsupportedOptionAfterALineBreak() {
+            assertThrows(MojoFailureException.class, () -> request("-Dfoo=bar\n-Z"));
+        }
+
+        private InvocationRequest request(String arguments) throws Exception {
+            SkinMojo mojo = new SkinMojo(null, null, null, null, null);
+            // Maven injects the parameter field; the mojo has no setter for it
+            Field field = SkinMojo.class.getDeclaredField("arguments");
+            field.setAccessible(true);
+            field.set(mojo, arguments);
+            MavenProject released = new MavenProject();
+            released.setFile(new File("pom.xml"));
+            return mojo.buildInvokerRequest(released, null);
         }
     }
 
