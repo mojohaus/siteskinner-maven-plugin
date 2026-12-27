@@ -32,6 +32,8 @@ descriptor into the released one and runs `mvn site` there through maven-invoker
 
 ## Tests
 
+For rendering changes, inspect the generated HTML and check relative links from a nested page.
+
 - Unit tests are JUnit 5. `SkinMojoTest` covers the package-private static methods for the site plugin version
   check and the site descriptor merge, `SiteModelsTest` the reading of 1.x and 2.x descriptors, and `CLIManagerTest` pins the parsing of `arguments`, which must stay as
   GnuParser read it.
@@ -55,8 +57,7 @@ descriptor into the released one and runs `mvn site` there through maven-invoker
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the same
-pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - The goal page is generated from the Javadoc of `SkinMojo`: a new or changed parameter gets a
   description, its `property` name, its default and an `@since` with the next release version
