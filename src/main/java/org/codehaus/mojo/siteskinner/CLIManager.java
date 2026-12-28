@@ -44,7 +44,7 @@ public class CLIManager {
 
     public static final char ACTIVATE_PROFILES = 'P';
 
-    private Options options;
+    private final Options options;
 
     public CLIManager() {
         options = new Options();
@@ -173,16 +173,6 @@ public class CLIManager {
             cleaned.add(currentArg.toString());
         }
 
-        int cleanedSz = cleaned.size();
-
-        String[] cleanArgs = null;
-
-        if (cleanedSz == 0) {
-            cleanArgs = args;
-        } else {
-            cleanArgs = cleaned.toArray(new String[cleanedSz]);
-        }
-
-        return cleanArgs;
+        return cleaned.isEmpty() ? args : cleaned.toArray(new String[0]);
     }
 }
